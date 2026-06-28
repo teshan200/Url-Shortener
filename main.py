@@ -4,6 +4,7 @@ import string
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
+from a2wsgi import ASGIMiddleware
 
 app = FastAPI()
 
@@ -63,3 +64,5 @@ def redirect_to_url(short_code: str):
         
     # If found, issue the redirect to the original URL (result[0] is the first column)
     return RedirectResponse(url=result[0])
+
+wsgi_app = ASGIMiddleware(app)
